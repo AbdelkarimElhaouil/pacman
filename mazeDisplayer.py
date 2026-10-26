@@ -2,7 +2,7 @@ from mazegenerator import MazeGenerator
 import pygame
 import random
 
-maze = MazeGenerator((45, 50), seed=10).maze
+maze = MazeGenerator((15, 15), seed=10).maze
 
 # print(maze)
 
@@ -53,19 +53,30 @@ def draw_maze(grid: list[list[int]], window: pygame.Surface) -> None:
         x = 0
 
 
-def draw_circle(dest: tuple[int, int], window: pygame.Surface) -> None:
-    # pos_x, pos_y = pos
-    # dir_x, dir_y = dir
+def move_circle(src: tuple[int, int], dest: tuple[int, int], window: pygame.Surface) -> tuple[int, int]:
+    radius = 2
     cell_w = window.get_width() // cols
     cell_h = window.get_height() // rows
-    radius = 2
-    pos_x = (cell_w // 2) - radius
-    pos_y = (cell_h // 2) - radius
+    if not 0 <= src[0] + dest[0] < rows or not 0 <= src[1] + dest[1] < cols:
+        pos_x = src[0] * cell_w + (cell_w // 2) - radius
+        pos_y = src[1] * cell_h + (cell_h // 2) - radius
+        pygame.draw.circle(window, "red", (pos_x, pos_y), radius)
+        return src
+    # else:
+    new_x, new_y = src[0] + dest[0], src[1] + dest[1]
+
+    pos_x = new_x * cell_w + (cell_w // 2) - radius
+    pos_y = new_y * cell_h + (cell_h // 2) - radius
+
+
+    
     pygame.draw.circle(window, "red", (pos_x, pos_y), radius)
+    return (new_x, new_y)
 
 
 running = True
 draw_maze(maze, screen)
+move_circle((rows//2, cols//2), (0, 0), screen)
 
 x = y = 0
 
@@ -76,11 +87,23 @@ while running:
             break
 
         if e.type == pygame.VIDEORESIZE:
-            # w, h = screen.get_width(), screen.get_height()
-            # screen = pygame.display.set_mode((w, h), pygame.RESIZABLE)
             draw_maze(maze, screen)
 
-    draw_circle((0, 0), screen)
+        if e.type == pygame.KEYDOWN:
+            if e.key == pygame.K_LEFT:
+                draw_maze(maze, screen)
+                x, y = move_circle((x, y), (-1, 0), screen)
+            elif e.key == pygame.K_RIGHT:
+                draw_maze(maze, screen)
+                x, y = move_circle((x, y), (1, 0), screen)
+            elif e.key == pygame.K_UP:
+                draw_maze(maze, screen)
+                x, y = move_circle((x, y), (0, -1), screen)
+            elif e.key == pygame.K_DOWN:
+                draw_maze(maze, screen)
+                x, y = move_circle((x, y), (0, 1), screen)
+
+
     pygame.display.update()
     clock.tick(60)
 

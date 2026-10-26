@@ -1,11 +1,10 @@
 
 class Player:
     def __init__(
-            self, x: int, y: int, lives: int,
+            self, position: tuple[int, int], lives: int,
             score: int
         ):
-        self.x = x
-        self.y = y
+        self.position = position
         self.lives = lives
         self.level = 1
         self.score = score

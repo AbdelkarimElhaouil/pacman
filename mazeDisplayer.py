@@ -2,7 +2,7 @@ from mazegenerator import MazeGenerator
 import pygame
 import random
 
-maze = MazeGenerator((15, 15), seed=10).maze
+maze = MazeGenerator((16, 16), seed=10).maze
 
 # print(maze)
 
@@ -57,7 +57,7 @@ def move_circle(src: tuple[int, int], dest: tuple[int, int], window: pygame.Surf
     radius = 2
     cell_w = window.get_width() // cols
     cell_h = window.get_height() // rows
-    if not 0 <= src[0] + dest[0] < rows or not 0 <= src[1] + dest[1] < cols:
+    if not 0 <= src[0] + dest[0] < cols or not 0 <= src[1] + dest[1] < rows:
         pos_x = src[0] * cell_w + (cell_w // 2) - radius
         pos_y = src[1] * cell_h + (cell_h // 2) - radius
         pygame.draw.circle(window, "red", (pos_x, pos_y), radius)

@@ -15,4 +15,3 @@ class GameMap:
         self.ghosts = ghosts
         self.player = player
         self.pacgums = pacgums
-        pass

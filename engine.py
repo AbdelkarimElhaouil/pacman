@@ -1,11 +1,12 @@
-from .models.player import Player
-from .models.ghost import Ghost
-from .models.gameMap import GameMap
-from mazegenerator import MazeGenerator
-from typing import Any
+from typing import Any, TYPE_CHECKING
+# from gameInitializer import GameInitializer
 
+
+if TYPE_CHECKING:
+    from .models.gameMap import GameMap
 
 class GameEngine:
     def __init__(self, map: GameMap):
         self.map = map
-        pass
+        # self.
+

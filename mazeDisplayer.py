@@ -2,7 +2,7 @@ from mazegenerator import MazeGenerator
 import pygame
 import random
 
-maze = MazeGenerator((16, 16), seed=10).maze
+maze = MazeGenerator((16, 16), seed=99).maze
 
 # print(maze)
 

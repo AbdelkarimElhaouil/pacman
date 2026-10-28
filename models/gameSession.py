@@ -6,7 +6,7 @@ if TYPE_CHECKING:
     from .ghost import Ghost
 
 
-class GameMap:
+class GameSession:
     def __init__(
             self, maze: list[list[int]], player: Player,
             ghosts: list[Ghost], pacgums: list[list[int]]

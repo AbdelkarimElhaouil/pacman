@@ -1,6 +1,6 @@
 from .models.player import Player
 from .models.ghost import Ghost
-from .models.gameMap import GameMap
+from .models.gameSession import GameSession
 from mazegenerator import MazeGenerator
 from typing import Any
 
@@ -8,10 +8,10 @@ from typing import Any
 class GameInitializer:
     def __init__(self, gameConfigs: dict[str, Any]):
         self.configs = gameConfigs
-        gameMap = self.initGame()
+        self.game_session = self.initGame()
         pass
 
-    def initGame(self) -> GameMap:
+    def initGame(self) -> GameSession:
         w, h = self.configs["size"]
         self._maze = MazeGenerator(
             size=(w, h), perfect=False,
@@ -21,7 +21,10 @@ class GameInitializer:
         self._ghosts = self.__createGhosts()
         self._pacgums = [[True] * w for _ in range(h)]
         # self.map = 
-        return GameMap(self._maze, self._player, self._ghosts, self._pacgums)
+        return GameSession(self._maze, self._player, self._ghosts, self._pacgums)
+
+    def change_configs(self, configs: dict[str, Any]) -> None:
+        pass
 
 
     def __createPlayer(self) -> Player:

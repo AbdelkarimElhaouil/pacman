@@ -1,10 +1,16 @@
 
 from typing import TYPE_CHECKING
+from enum import Enum
 
-if TYPE_CHECKING:    
+if TYPE_CHECKING:
     from .player import Player
     from .ghost import Ghost
 
+
+class SessionState(Enum):
+    OVER = 0
+    RUNNING = 1
+    PAUSED = 2
 
 class GameSession:
     def __init__(
@@ -15,3 +21,7 @@ class GameSession:
         self.ghosts = ghosts
         self.player = player
         self.pacgums = pacgums
+        self.state = SessionState(2)
+
+
+GameSession([], None, [], [])

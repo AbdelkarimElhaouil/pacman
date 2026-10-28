@@ -1,6 +1,6 @@
 from gameInitializer import GameInitializer
 from engine import GameEngine
-from gameDisplayer import GameDisplayer
+from gameMonitor import GameDisplayer
 
 if __name__ == "__main__":
     gameConfig = {

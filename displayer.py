@@ -4,11 +4,11 @@
 from mazegenerator import MazeGenerator
 
 class Displayer:
-    
+    pass
 
 
 # maze_gen = MazeGenerator((70, 40), seed=337)
 
 # maze = maze_gen.maze
 
-# print(maze)
+# print(maze) 

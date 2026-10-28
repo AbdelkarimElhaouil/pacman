@@ -3,20 +3,17 @@ import pygame
 from engine import GameEngine
 # import sys
 
-class GameDisplayer:
+class GameMonitor:
     def __init__(self, engine: GameEngine):
         self.engine = engine
         pygame.init()
-        self.screen = pygame.set
+        # self.screen = pygame.set
         pass
 
 
-    def menu():
+    def run(self):
         pass
 
-
-    def home():
-        pass
 
 
     pass

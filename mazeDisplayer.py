@@ -63,10 +63,22 @@ def move_circle(src: tuple[int, int], dest: tuple[int, int], window: pygame.Surf
         pygame.draw.circle(window, "red", (pos_x, pos_y), radius)
         return src
     # else:
-    new_x, new_y = src[0] + dest[0], src[1] + dest[1]
+    pos_x, pos_y = src
+    if dest == (1, 0) and maze[pos_y][pos_x] & 2 != 0:
+        new_x, new_y = src
+    elif dest == (-1, 0) and maze[pos_y][pos_x] & 8 != 0:
+        new_x, new_y = src
+    elif dest == (0, 1) and  maze[pos_y][pos_x] & 4 != 0:
+        new_x, new_y = src
+    elif dest == (0, -1) and maze[pos_y][pos_x] & 1 != 0:
+        new_x, new_y = src
+    else:
+        new_x, new_y = src[0] + dest[0], src[1] + dest[1]
 
+    
     pos_x = new_x * cell_w + (cell_w // 2) - radius
     pos_y = new_y * cell_h + (cell_h // 2) - radius
+
 
 
     

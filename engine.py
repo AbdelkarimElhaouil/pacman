@@ -44,12 +44,11 @@ class GameEngine:
             return
         position = self.session.player.position
         self.session.player.position = (position[0] + direction[0], position[1] + direction[1])
-        
-        
-        
 
+    def move_ghosts(self) -> None:
+        pass
 
-
+    
     # def move_right(self) -> None:
     #     if not self.__can_walk((1, 0)):
     #         return
@@ -77,7 +76,4 @@ class GameEngine:
     #     x, y = self.session.player.position
     #     self.session.player.position = (x, y + 1)
     #     pass
-    
 
-    def move_ghosts(self) -> None:
-        pass

@@ -40,11 +40,11 @@ class GameInitializer:
         w, h = len(self._maze[0]), len(self._maze)
         positions = [
             (0, 1), (0, h - 2),
-            (w - 1, 1), (w - 1, h - 2) 
+            (0, h - 2), (w - 1, h - 2) 
         ]
         ghosts = []
         for pos, i in enumerate(positions, 1):
             ghosts.append(Ghost(i, pos))
 
         return ghosts
-        
+    

@@ -8,8 +8,11 @@ maze = MazeGenerator((16, 16), seed=99).maze
 
 pygame.init()
 screen = pygame.display.set_mode((1080, 720), flags=pygame.RESIZABLE)
-screen.fill("black")
-pygame.display.set_caption("MAZE")
+# ghost = pygame.image.load("res/characters/red-ghost.png")
+# ghost = pygame.transform.scale(ghost, (5,5))
+# pygame.display.set_caption("MAZE")
+# pygame.display.set_icon(ghost)
+# screen.fill("red")
 clock = pygame.time.Clock()
 
 
@@ -20,8 +23,9 @@ cols = len(maze[0])
 def draw_maze(grid: list[list[int]], window: pygame.Surface) -> None:
     cell_w = window.get_width() // cols
     cell_h = window.get_height() // rows
-    line_width = 7
-    window.fill("black")
+    line_width = 3
+    # window.fill("red")
+    screen.fill("black")
 
     x = y = 0
     for i in range(rows):
@@ -46,7 +50,7 @@ def draw_maze(grid: list[list[int]], window: pygame.Surface) -> None:
             if grid[i][j] & 8:
                 pygame.draw.line(screen, "darkblue", (x, y), (x, y + cell_h), line_width)
 
-            screen.blit(cell, (x, y))
+            # screen.blit(cell, (x, y))
             x += cell_w
 
         y += cell_h
@@ -87,12 +91,14 @@ def move_circle(src: tuple[int, int], dest: tuple[int, int], window: pygame.Surf
 
 
 running = True
+# screen.fill("blue")
 draw_maze(maze, screen)
 move_circle((rows//2, cols//2), (0, 0), screen)
 
 x = y = 0
 
 while running:
+    # screen.fill('red')
     for e in pygame.event.get():
         if e.type == pygame.QUIT:
             running = False

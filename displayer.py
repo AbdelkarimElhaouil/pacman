@@ -1,7 +1,7 @@
 # class MazeDisplayer:
 #     def __init__(self, maze: list[int]):
 #         pass
-from mazegenerator import MazeGenerator
+# from mazegenerator import MazeGenerator
 
 class Displayer:
     pass

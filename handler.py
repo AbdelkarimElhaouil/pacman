@@ -1,3 +1,0 @@
-
-class GameHandler:
-    pass

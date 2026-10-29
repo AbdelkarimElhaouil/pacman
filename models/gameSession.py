@@ -24,4 +24,4 @@ class GameSession:
         self.state = SessionState(2)
 
 
-GameSession([], None, [], [])
+# GameSession([], None, [], [])

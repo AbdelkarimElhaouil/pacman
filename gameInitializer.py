@@ -20,7 +20,12 @@ class GameInitializer:
         self._player = self.__createPlayer()
         self._ghosts = self.__createGhosts()
         self._pacgums = [[True] * w for _ in range(h)]
+        
+        
+        # 1 -> pacgum , super_pacgum 
+        # super_pacgums [0, 0]
         # self.map = 
+
         return GameSession(self._maze, self._player, self._ghosts, self._pacgums)
 
     def change_configs(self, configs: dict[str, Any]) -> None:

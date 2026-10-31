@@ -3,7 +3,7 @@
 #         pass
 # from mazegenerator import MazeGenerator
 
-class Displayer:
+class GameDisplayer:
     pass
 
 

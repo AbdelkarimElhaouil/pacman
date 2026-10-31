@@ -2,12 +2,15 @@ from mazegenerator import MazeGenerator
 import pygame
 import random
 
-maze = MazeGenerator((16, 16), seed=99).maze
+maze = MazeGenerator((15, 15), seed=99).maze
+
+# height = 1080 // 15
+# width = 720 // 15
 
 # print(maze)
 
 pygame.init()
-screen = pygame.display.set_mode((1080, 720), flags=pygame.RESIZABLE)
+screen = pygame.display.set_mode((1020, 1020), flags=pygame.RESIZABLE)
 # ghost = pygame.image.load("res/characters/red-ghost.png")
 # ghost = pygame.transform.scale(ghost, (5,5))
 # pygame.display.set_caption("MAZE")
@@ -79,7 +82,7 @@ def move_circle(src: tuple[int, int], dest: tuple[int, int], window: pygame.Surf
     else:
         new_x, new_y = src[0] + dest[0], src[1] + dest[1]
 
-    
+
     pos_x = new_x * cell_w + (cell_w // 2) - radius
     pos_y = new_y * cell_h + (cell_h // 2) - radius
 
@@ -126,4 +129,3 @@ while running:
     clock.tick(60)
 
 pygame.quit()
-    

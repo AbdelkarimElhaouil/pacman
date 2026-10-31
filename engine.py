@@ -43,12 +43,14 @@ class GameEngine:
         if not self.__can_walk(direction):
             return
         position = self.session.player.position
-        self.session.player.position = (position[0] + direction[0], position[1] + direction[1])
+        new_position = (position[0] + direction[0], position[1] + direction[1])
+        self.session.player.position = new_position
+        # pacgums -> superpacgums
+        # check if player is not eaten
 
     def move_ghosts(self) -> None:
         pass
 
-    
     # def move_right(self) -> None:
     #     if not self.__can_walk((1, 0)):
     #         return

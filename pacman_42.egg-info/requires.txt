@@ -1,0 +1,2 @@
+pygame<3,>=2.6
+mazegenerator==2.1.0

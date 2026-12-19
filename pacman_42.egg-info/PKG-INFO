@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: pacman-42
+Version: 0.1.0
+Summary: A Halloween-themed maze game built with Pygame
+Requires-Python: >=3.10
+Requires-Dist: pygame<3,>=2.6
+Requires-Dist: mazegenerator==2.1.0
